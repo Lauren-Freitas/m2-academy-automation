@@ -1,7 +1,7 @@
 # 🚀 M2 Academy Automation Project
 
 **Smart Workflow Automation for Career Services**  
-Built with `n8n`, `Supabase`, `Notion`, `WhatsApp API (Z-API / Evolution)` and `ChatGPT`.
+Built with `n8n`, `Supabase`, `Notion`, `WhatsApp API (n8n / Evolution)` and `ChatGPT`.
 
 ---
 
