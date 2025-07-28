@@ -89,5 +89,5 @@ From onboarding to CV generation and client communication, these automations red
 
 **Lauren Freitas**  
 📧 lauren.freitas@m2academyonline.com  
-🔗 [LinkedIn](https://www.linkedin.com/in/laurenfreitas)  
+🔗 [LinkedIn](https://www.linkedin.com/in/lauren-freitas) 
 🌍 Based in Brazil | Fluent in English & Portuguese
