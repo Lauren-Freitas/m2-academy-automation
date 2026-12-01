@@ -1,93 +1,72 @@
-# 🚀 M2 Academy Automation Project
+# M2 Academy — Automation & AI Agents
 
-**Smart Workflow Automation for Career Services**  
-Built with `n8n`, `Supabase`, `Notion`, `WhatsApp API (n8n / Evolution)` and `ChatGPT`.
+Automations and AI agents I built between 2021 and 2025 for M2 Academy, a career consultancy that helps professionals land jobs in Europe. They cover lead qualification on WhatsApp, client onboarding, and CV creation and translation.
 
----
-
-## 📌 About the Project
-
-This project automates key business processes for **M2 Academy**, a career consultancy helping international professionals with CV creation and job placement.
-
-From onboarding to CV generation and client communication, these automations reduce manual workload, increase delivery speed, and improve the overall client experience.
+> Client data, credentials and internal IDs are not included. Screenshots show the structure of the workflows, not production data.
 
 ---
 
-## 🛠️ Stack & Tools
+## Context
 
-- **n8n** – Workflow automation logic  
-- **Make** – Legacy flows (migrated to n8n)  
-- **Supabase** and **Uptash** – Client database and RAG  
-- **Notion** – Project management and CRM  
-- **WhatsApp API** (Z-API / Evolution) – Client communication  
-- **ChatGPT (OpenAI)** – Prompt-driven CV and content generation  
-- **Typebot / Google Forms** – Client data intake  
-- **Postman** – API testing  
-- **Chatwoot** – Client support chatbot
+Demand from Europe was growing, and a small team handled everything by hand: answering leads on WhatsApp, sending contracts and payment links, writing and translating CVs. My job was to automate the repetitive parts so the team could spend its time with clients.
 
----
+## How it evolved
 
-## ⚙️ Main Features
-
-### ✅ AI-Powered SDR Agent  
-- Automatically qualifies leads via WhatsApp  
-- Determines next step (sales, nurturing, downsell)  
-- Triggers actions or notifies sales team  
-
-### ✅ Onboarding Automation  
-- Sends contracts and payment links  
-- Monitors confirmations and payment status  
-- Adds client to WhatsApp/Telegram groups  
-- Sends welcome materials and session prep  
-
-### ✅ CV Creation with AI  
-- Reads form responses  
-- Uses ChatGPT to generate and translate CVs  
-- Formats documents for ATS and EU standards  
-
-### ✅ Remarketing + Referrals  
-- Re-engages cold leads with email/downsell flows  
-- Collects high NPS scores  
-- Activates a fully automated referral program  
+| Period  | What I built | Tools |
+|---------|--------------|-------|
+| 2021–22 | First automations | Zapier |
+| 2023    | CV generation from form answers; onboarding v1 | Make, Google Forms/Docs/Drive, OpenAI, Autentique, Notion |
+| 2024–25 | Maintained the self-hosted infrastructure; lead qualification with Typebot | Docker, Portainer, Typebot, Evolution API |
+| 2025    | Onboarding v2; multi-agent SDR on WhatsApp; CRM | n8n, Supabase (pgvector), Redis, Chatwoot, OpenAI, Perfex CRM |
 
 ---
 
-## 📊 Results
+## Workflows
 
-- 🔁 100% automation of key workflows  
-- ⏱️ 60% reduction in manual workload  
-- 💥 2× faster delivery of CVs and cover letters  
-- 💬 Improved client experience through smart bots
+### 1. [SDR agent on WhatsApp](automation/sdr-agent.md) (n8n)
+- **Router (Chatwoot):** handles text, audio (transcribed) and images. A Redis debounce groups messages sent in a row into a single turn.
+- **Agent:** keeps conversation memory in Redis and uses RAG over a Supabase vector store with the company's services, process, timelines, visas and documentation.
+- **Actions:** qualifies the lead, opens a ticket or hands off to a human, and sends the consultant a lead summary before the sales call. Leads that are not a fit go to a downsell or remarketing path.
 
----
+### 2. [Onboarding](automation/onboarding.md) (Make v1 → n8n v2)
+- Sends the digital contract for signature and the payment link, then waits for both confirmations.
+- Adds the client to the WhatsApp and Telegram groups and sends the welcome email with the intake form.
+- Updates the client's stage in the CRM (Notion, later Perfex) and triggers the next steps: CV work and the referral program by email.
 
-## 📷 Screenshots
-
-> 🔒 Screens and code are partially redacted due to client confidentiality.  
-> Demo access available upon request.
-
----
-
-## 🧠 Lessons Learned
-
-- Handling WhatsApp session errors via Portainer  
-- Using regex and version hashes to detect system updates  
-- Creating custom prompt logic to guide AI output  
-- Scaling multi-agent logic in production workflows  
+### 3. [CV creation and translation](automation/cv-generation.md) (Make)
+- Google Forms → Google Docs template → GPT-4o → Google Drive.
+- Translates the CV into English and keeps the layout. Prompts are in [`prompts/`](prompts/).
 
 ---
 
-## 🚧 Future Improvements
+## Results
 
-- Self-healing bot status monitoring  
-- Migration to Lindy for smart agent orchestration  
-- GitHub Actions for versioned prompt updates  
+- **15–20 lead conversations a day** handled by the agent, including after hours
+- **3–4 of every 10 leads** filtered out as not qualified before reaching the team
+- Questions about process, timelines, opportunities, visas and documents answered by the agent, in conversations of up to ~10 minutes
+- Response time cut from days to **at most 1 day**
+- The consultant gets a lead summary before every call
 
 ---
 
-## 🤝 Contact
+## Lessons learned
 
-**Lauren Freitas**  
-📧 lauren.freitas@m2academyonline.com  
-🔗 [LinkedIn](https://www.linkedin.com/in/laurend-freitas/) 
-🌍 Based in Brazil | Fluent in English & Portuguese
+- **Prompts:** a clear role, scope, examples and explicit handoff rules work better than prompt "tricks".
+- **Messaging:** debounce and short-term memory make an agent feel natural on WhatsApp, where people send several short messages in a row.
+- **Make → n8n:** more control and lower cost per execution, in exchange for running and maintaining the infrastructure.
+- **Self-hosting:** backups, monitoring and billing alerts are part of the product, not an afterthought.
+- **Data:** never ask clients for passwords in forms or flows; use delegated access instead.
+
+---
+
+## Repository
+
+```
+automation/   one page per workflow, with screenshots
+prompts/      prompts used for CV translation and cover letters
+```
+
+## Contact
+
+**Lauren Freitas** · [LinkedIn](https://www.linkedin.com/in/laurend-freitas/)
+Based in Brazil · English & Portuguese
